@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User Dashboard - Sustainable Living</title>
+  <style>
+    /* Reset & base */
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #eaf6ea; /* light green */
+      color: #2f4f2f;
+      line-height: 1.6;
+      padding: 20px 15px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Header & Footer */
+    header, footer {
+      background: #3c7a3c;
+      color: #d8f0d8;
+      padding: 20px 30px;
+      text-align: center;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0, 80, 0, 0.35);
+      margin-bottom: 35px;
+      user-select: none;
+    }
+
+    header h1, footer p {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-shadow: 1.5px 1.5px 3px #184618;
+      animation: bubblePop 1s ease forwards;
+    }
+
+    nav {
+      margin-top: 15px;
+    }
+
+    nav a {
+      color: #d8f0d8;
+      text-decoration: none;
+      margin: 0 14px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #adebad;
+    }
+
+    /* Main content */
+    main {
+      background: #f3fff3;
+      max-width: 900px;
+      margin: 0 auto 60px auto;
+      padding: 35px 40px;
+      border-radius: 22px;
+      box-shadow: 0 7px 20px rgba(20, 80, 20, 0.25);
+      color: #264d26;
+      font-size: 1.15rem;
+      min-height: 380px;
+    }
+
+    main h2 {
+      font-size: 2rem;
+      margin-bottom: 25px;
+      text-shadow: 0 1px 2px #aecfaf;
+      animation: bubblePop 1s ease forwards;
+      color: #1d3d1d;
+    }
+
+    main p {
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    main p em {
+      color: #5a7a5a;
+      font-style: italic;
+    }
+
+    /* Dropdown */
+    .dropdown {
+      margin-top: 30px;
+      max-width: 650px;
+    }
+
+    .dropdown label {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #2a562a;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .dropdown select {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1.15rem;
+      border-radius: 12px;
+      border: 2.5px solid #3c7a3c;
+      background: #d9f1d9;
+      cursor: pointer;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .dropdown select:hover, .dropdown select:focus {
+      background-color: #c7e9c7;
+      outline: none;
+      box-shadow: 0 0 12px 3px #88d688;
+    }
+
+    /* Dynamic content box */
+    #category-details {
+      margin-top: 28px;
+      padding: 25px 30px;
+      border-radius: 16px;
+      background-color: #d4f0d4;
+      color: #1a3d1a;
+      box-shadow: 0 5px 14px rgba(40, 90, 40, 0.3);
+      font-size: 1.15rem;
+      line-height: 1.5;
+      min-height: 150px;
+      transition: background-color 0.5s ease;
+    }
+
+    /* Bubble pop animation */
+    @keyframes bubblePop {
+      0% {
+        transform: scale(0.7);
+        opacity: 0;
+      }
+      60% {
+        transform: scale(1.15);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /* Responsive nav */
+    @media (max-width: 700px) {
+      nav a {
+        display: block;
+        margin: 10px 0;
+      }
+      main {
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>User Dashboard</h1>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="housing.html">Housing</a>
+    <a href="green.html">Green Spaces</a>
+    <a href="dashboard.html">Smart Living</a>
+    <a href="community.html">Community</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="knowledge.html">Knowledge Center</a>
+    <a href="user-dashboard.html">User Dashboard</a>
+    <a href="admin-dashboard.html">Admin Dashboard</a>
+    <a href="file:///C:/Users/shivani/OneDrive/Desktop/sustainablehouseing/sustainable-housing-app/sustainable-housing-app/pages/login.html">login</a>
+
+  </nav>
+</header>
+
+<main>
+  <h2>Your Home and Community Insights</h2>
+  <p>
+    Welcome to your personalized User Dashboard, where you can manage your housing preferences, monitor real-time energy and water consumption, and stay informed about upcoming community events. Our goal is to empower you with data and resources to live sustainably and connect with your neighborhood.
+  </p>
+  <p>
+    With increasing emphasis on eco-conscious living, tracking your environmental footprint is vital. This dashboard will help you make informed decisions, reduce waste, and contribute to a greener future.
+  </p>
+  <p><em>Personalized analytics, notifications, and interactive tools are on the way to enhance your sustainable living experience.</em></p>
+
+  <div class="dropdown">
+    <label for="insight-category">Select Insight Category:</label>
+    <select id="insight-category" onchange="updateInsightDetails()">
+      <option value="">-- Choose an insight --</option>
+      <option value="energy">Energy Consumption</option>
+      <option value="water">Water Usage</option>
+      <option value="events">Community Events</option>
+      <option value="preferences">Housing Preferences</option>
+    </select>
+  </div>
+
+  <section id="category-details">
+    Please select an insight category from above to view detailed information and tips.
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2025 Sustainable Housing Project</p>
+</footer>
+
+<script>
+  const insightDetails = {
+    energy: `Energy Consumption: Monitor your household's electricity and gas usage with real-time data and historical trends. Learn ways to reduce consumption through smart devices, efficient lighting, and solar integration to lower your carbon footprint.`,
+    water: `Water Usage: Track your water consumption patterns including indoor and outdoor usage. Discover tips for water conservation such as installing rainwater harvesting systems, fixing leaks promptly, and using drought-resistant landscaping to preserve this precious resource.`,
+    events: `Community Events: Stay connected with upcoming workshops, clean-up drives, and sustainability fairs in your neighborhood. Participating in these events helps build community bonds and promotes a culture of environmental stewardship.`,
+    preferences: `Housing Preferences: Update your housing preferences including eco-friendly features, accessibility options, and smart home technology interests. This information helps tailor your living experience and community services to your needs.`
+  };
+
+  function updateInsightDetails() {
+    const select = document.getElementById('insight-category');
+    const details = document.getElementById('category-details');
+    const selected = select.value;
+
+    if (insightDetails[selected]) {
+      details.textContent = insightDetails[selected];
+      details.style.backgroundColor = '#b4e6b4'; // subtle highlight
+      setTimeout(() => {
+        details.style.backgroundColor = '#d4f0d4'; // revert
+      }, 600);
+    } else {
+      details.textContent = 'Please select an insight category from above to view detailed information and tips.';
+    }
+  }
+</script>
+
+</body>
+</html>

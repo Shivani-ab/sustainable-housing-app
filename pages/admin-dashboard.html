@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin & Urban Planner Dashboard</title>
+  <style>
+    /* Reset and base */
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #e7f2e7;
+      color: #264d26;
+      line-height: 1.6;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-size: 1.1rem;
+    }
+
+    header, footer {
+      background: #3c7a3c;
+      color: #d9f0d9;
+      padding: 25px 35px;
+      text-align: center;
+      border-radius: 14px;
+      box-shadow: 0 5px 15px rgba(0, 70, 0, 0.35);
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-shadow: 2px 2px 6px #1a341a;
+      cursor: default;
+      animation: bubblePop 1s ease forwards;
+      user-select: none;
+    }
+
+    nav {
+      margin-top: 18px;
+    }
+
+    nav a {
+      color: #d9f0d9;
+      text-decoration: none;
+      margin: 0 16px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      position: relative;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      user-select: none;
+    }
+
+    nav a:hover {
+      background-color: #5cad5c;
+      color: #f0fff0;
+    }
+
+    nav a.active {
+      background-color: #75c175;
+      color: #1b3d1b;
+      font-weight: 700;
+      box-shadow: 0 0 10px #82d382;
+    }
+
+    main {
+      flex-grow: 1;
+      max-width: 900px;
+      margin: 0 auto 50px auto;
+      background: #f5fcf5;
+      padding: 35px 40px;
+      border-radius: 22px;
+      box-shadow: 0 8px 22px rgba(30, 80, 30, 0.25);
+      user-select: text;
+    }
+
+    main h2, main h3 {
+      color: #2b5d2b;
+      margin-bottom: 22px;
+      letter-spacing: 0.03em;
+      text-shadow: 1px 1px 2px #a4d3a4;
+      animation: bubblePop 1s ease forwards;
+      user-select: none;
+    }
+
+    main h2 {
+      font-size: 2.4rem;
+      margin-top: 0;
+    }
+
+    main h3 {
+      font-size: 1.6rem;
+      margin-top: 40px;
+    }
+
+    main p {
+      color: #3a663a;
+      margin-bottom: 24px;
+      font-size: 1.15rem;
+      line-height: 1.55;
+    }
+
+    main ul {
+      list-style-type: disc;
+      margin-left: 1.5rem;
+      color: #356835;
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+
+    main ul li {
+      margin-bottom: 14px;
+    }
+
+    /* Dropdown */
+    .dropdown {
+      margin: 35px auto 45px auto;
+      max-width: 620px;
+      user-select: none;
+    }
+
+    .dropdown label {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #2e692e;
+      display: block;
+      margin-bottom: 12px;
+      user-select: none;
+    }
+
+    .dropdown select {
+      width: 100%;
+      padding: 14px 22px;
+      font-size: 1.15rem;
+      border-radius: 12px;
+      border: 2px solid #3c7a3c;
+      background: #d7eed7;
+      cursor: pointer;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+      user-select: none;
+    }
+
+    .dropdown select:hover, .dropdown select:focus {
+      background-color: #c7e8c7;
+      border-color: #5cb65c;
+      outline: none;
+    }
+
+    /* Description box for dropdown */
+    #category-details {
+      max-width: 750px;
+      margin: 0 auto 45px auto;
+      padding: 28px 30px;
+      background-color: #d8f0d8;
+      border-radius: 18px;
+      box-shadow: 0 5px 15px rgba(34, 86, 34, 0.3);
+      font-size: 1.18rem;
+      color: #1e4f1e;
+      line-height: 1.6;
+      min-height: 140px;
+      transition: background-color 0.45s ease;
+      user-select: text;
+    }
+
+    /* Footer */
+    footer p {
+      font-size: 1rem;
+      color: #c7e6c7;
+      user-select: none;
+    }
+
+    /* Bubble pop animation */
+    @keyframes bubblePop {
+      0% { transform: scale(0.75); opacity: 0; }
+      60% { transform: scale(1.25); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      nav a {
+        display: block;
+        margin: 10px 0;
+      }
+      main {
+        padding: 25px 20px;
+        margin-bottom: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="bubble-text">🌿 Admin & Urban Planner Dashboard</h1>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="housing.html">Housing</a>
+      <a href="green.html">Green Spaces</a>
+      <a href="dashboard.html">Smart Living</a>
+      <a href="community.html">Community</a>
+      <a href="marketplace.html">Marketplace</a>
+      <a href="knowledge.html">Knowledge Center</a>
+      <a href="user-dashboard.html">User Dashboard</a>
+      <a href="admin-dashboard.html" class="active">Admin Dashboard</a>
+      <a href="file:///C:/Users/shivani/OneDrive/Desktop/sustainablehouseing/sustainable-housing-app/sustainable-housing-app/pages/login.html">login</a>
+
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>🌱 Urban Management & Sustainability Oversight</h2>
+      <p>
+        The Admin & Urban Planner Dashboard serves as the cornerstone for sustainable urban governance, integrating multifaceted data streams to provide planners with actionable insights. By harmonizing energy consumption patterns, water usage statistics, and environmental indicators, it equips decision-makers to build resilient cities that prioritize ecological balance.
+      </p>
+      <p>
+        Leveraging this dashboard, planners can anticipate challenges such as resource scarcity, urban heat islands, and pollution hotspots, implementing timely interventions. The platform fosters transparency by incorporating community engagement tools, ensuring that urban development reflects the values and needs of residents while maintaining environmental stewardship.
+      </p>
+      <p>
+        Ultimately, this centralized system supports the transition to smart cities by enabling adaptive management and promoting policies that align with global sustainability goals such as carbon neutrality and biodiversity preservation.
+      </p>
+    </section>
+
+    <section class="features">
+      <h3>📈 Key Administrative Tools</h3>
+      <p>
+        Designed for precision and accessibility, the dashboard offers a suite of analytical modules:
+      </p>
+      <ul>
+        <li><strong>Energy Consumption Analytics:</strong> Detailed breakdowns of electricity and fuel usage across residential, commercial, and public sectors. The tool highlights inefficiencies, peak demand periods, and opportunities for renewable energy integration.</li>
+        <li><strong>Water Usage Insights:</strong> Real-time monitoring of municipal water distribution coupled with historical trend analysis helps detect leaks, reduce wastage, and encourage conservation initiatives at community and district levels.</li>
+        <li><strong>Carbon Emission Metrics:</strong> Aggregates emissions data from multiple sources to calculate community-wide carbon footprints, supporting compliance with environmental regulations and identifying priority areas for emissions reduction.</li>
+        <li><strong>Resident Feedback Center:</strong> A digital interface for residents to report concerns, submit suggestions, and participate in urban planning discussions, fostering collaborative governance and social inclusion.</li>
+        <li><strong>Green Space Heatmaps:</strong> Utilizes satellite imagery and sensor data to assess the quantity, quality, and distribution of urban greenery, informing efforts to expand and maintain parks, gardens, and ecological corridors.</li>
+      </ul>
+      <p>
+        These tools collectively empower urban managers to make data-driven decisions that enhance sustainability, optimize resource use, and improve overall quality of life.
+      </p>
+    </section>
+
+    <section class="future">
+      <h3>🛠️ Upcoming Features</h3>
+      <p>
+        Our continuous development roadmap aims to expand the dashboard’s capabilities with cutting-edge technology and comprehensive planning support systems:
+      </p>
+
+      <div class="dropdown">
+        <label for="feature-category">Select Upcoming Feature:</label>
+        <select id="feature-category" onchange="showFeatureDetails()">
+          <option value="">-- Choose a feature --</option>
+          <option value="gis">GIS Mapping Integration</option>
+          <option value="ai">Predictive AI Models</option>
+          <option value="visual">Interactive Data Visualizations</option>
+          <option value="smart">Smart Neighborhood Planning</option>
+          <option value="equity">Equitable Growth Analytics</option>
+        </select>
+      </div>
+
+      <section id="category-details">
+        Please select an upcoming feature above to learn more.
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Sustainable Housing Project. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const details = {
+      gis: `<strong>GIS Mapping Integration:</strong> This feature will incorporate advanced Geographic Information System (GIS) capabilities,
+        allowing planners to visualize spatial data with precision. Users will be able to overlay environmental, demographic,
+        and infrastructural layers to assess site suitability, plan green corridors, and monitor land use changes in real-time.`,
+      ai: `<strong>Predictive AI Models:</strong> Leveraging machine learning algorithms to forecast urban trends such as population growth,
+        traffic congestion, energy demand, and climate impact scenarios. These models will enable proactive, data-driven urban planning decisions
+        that minimize environmental footprints and maximize livability.`,
+      visual: `<strong>Interactive Data Visualizations:</strong> Rich graphical dashboards and interactive charts will make complex datasets intuitive and accessible.
+        Users can customize views, drill down into metrics, and share insights to foster collaborative decision-making among stakeholders.`,
+      smart: `<strong>Smart Neighborhood Planning:</strong> Tools for designing intelligent neighborhoods with integrated IoT devices, renewable energy sources,
+        efficient transportation options, and community services optimized for sustainability and convenience.`,
+      equity: `<strong>Equitable Growth Analytics:</strong> Analytics focused on social equity will highlight disparities in access to green spaces,
+        clean energy, and public amenities. This feature supports inclusive urban development that uplifts underserved communities and promotes fairness.`
+    };
+
+    function showFeatureDetails() {
+      const select = document.getElementById('feature-category');
+      const desc = document.getElementById('category-details');
+      const val = select.value;
+      desc.innerHTML = val ? details[val] : 'Please select an upcoming feature above to learn more.';
+    }
+  </script>
+</body>
+</html>

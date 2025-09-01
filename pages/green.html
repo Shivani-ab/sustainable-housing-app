@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Green Community Spaces</title>
+  <link rel="stylesheet" href="../css/green.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <script defer>
+    // Dropdown functionality
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".dropdown-toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          btn.nextElementSibling.classList.toggle("show");
+        });
+      });
+    });
+  </script>
+</head>
+<body>
+  <header>
+    <h1 class="bubble-text">🌿 Community Gardens & Green Spaces 🌱</h1>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li class="dropdown">
+          <button class="dropdown-toggle">Explore</button>
+          <ul class="dropdown-menu">
+            <li><a href="housing.html">Housing</a></li>
+            <li><a href="green.html">Green Spaces</a></li>
+            <li><a href="dashboard.html">Smart Living</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <button class="dropdown-toggle">Community</button>
+          <ul class="dropdown-menu">
+            <li><a href="community.html">Engagement</a></li>
+            <li><a href="marketplace.html">Marketplace</a></li>
+            <li><a href="knowledge.html">Knowledge Center</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <button class="dropdown-toggle">Dashboards</button>
+          <ul class="dropdown-menu">
+            <li><a href="user-dashboard.html">User Dashboard</a></li>
+            <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Nature Meets Urban Living</h2>
+      <p>Green spaces are the lungs of a sustainable city. From shared rooftop gardens to public parks, these environments foster well-being, biodiversity, and community connection.</p>
+    </section>
+
+    <section class="details">
+      <h3>🌻 Community Gardens</h3>
+      <p>Get involved with neighbors in maintaining vibrant, food-producing gardens. These plots support local food systems, reduce grocery bills, and encourage healthy eating habits.</p>
+
+      <h3>🏞️ Urban Parks & Trails</h3>
+      <p>Designed for rest and recreation, our parks feature native plants, shaded seating, and eco-friendly walking paths. Great for fitness, picnics, or unwinding after a long day.</p>
+
+      <h3>🌾 Rooftop Greenery</h3>
+      <p>Turn overlooked rooftops into green sanctuaries. These help reduce heat, manage stormwater, and beautify the skyline — all while offering a peaceful retreat for residents.</p>
+
+      <h3>🔗 Future Enhancements</h3>
+      <p>Stay tuned for interactive maps, real-time booking for garden plots, and volunteer sign-up systems!</p>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section class="contact" id="contact">
+      <h2>📬 Contact Us</h2>
+      <p>If you'd like to get involved, ask a question, or simply connect with our team, please send us a message below:</p>
+      <form class="contact-form">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="email">Your Email</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="message">Your Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Sustainable Housing Project | Built for eco-conscious communities 🌎</p>
+  </footer>
+</body>
+</html>

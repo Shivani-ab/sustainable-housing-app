@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About - EcoLiving</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4fdf4;
+      color: #2e4d34;
+    }
+
+    header {
+      background-color: #2e7d32;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar a {
+      color: white;
+      margin-left: 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* ABOUT SECTION */
+    .about {
+      background-color: #ffffff;
+      padding: 3rem 2rem;
+      margin: 3rem auto;
+      max-width: 960px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0, 100, 0, 0.08);
+      line-height: 1.8;
+      font-size: 1.1rem;
+      color: #2e4d34;
+    }
+
+    .about h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: #25623b;
+      text-align: center;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .about p {
+      margin-bottom: 1.2rem;
+      text-align: justify;
+      font-weight: 500;
+    }
+
+    .about strong {
+      color: #2e7d32;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 768px) {
+      .about {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+
+      .about h2 {
+        font-size: 1.5rem;
+      }
+    }
+
+    footer {
+      background-color: #e0f2f1;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <h1>🌱 EcoLiving</h1>
+    </div>
+    <nav class="navbar">
+      <a href="index.html">Home</a>
+      <a href="#about">About</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="about">
+    <h2>About EcoLiving</h2>
+    <p>
+      <strong>EcoLiving</strong> is an initiative that redefines how communities live, build, and grow. Rooted in sustainability and powered by innovation, our vision is to offer housing solutions that are not only eco-conscious but also affordable, adaptable, and future-ready.
+    </p>
+    <p>
+      We believe that every individual deserves access to a home that respects the planet. That’s why our housing models integrate smart technologies, renewable energy systems, and community-based features that promote both environmental responsibility and social wellbeing.
+    </p>
+    <p>
+      From solar-powered rooftops and green gardens to water harvesting and energy monitoring systems, each component is carefully designed to minimize impact while maximizing comfort and efficiency. Our platform allows residents to actively monitor their ecological footprint and take part in sustainable challenges.
+    </p>
+    <p>
+      What makes EcoLiving truly unique is its focus on people. By using Design Thinking and Agile methodologies, we ensure every solution is human-centered and continuously refined based on real-world feedback. We engage citizens, urban planners, and developers in the process to co-create living environments that evolve with the needs of their communities.
+    </p>
+    <p>
+      With EcoLiving, we’re not just constructing homes — we’re building a lifestyle. A lifestyle where green practices are not just encouraged, but embedded into daily life. Together, we can shape resilient communities, restore our environment, and inspire the next generation of conscious living.
+    </p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Sustainable Housing Project • Built with 🌱 and ❤</p>
+  </footer>
+
+</body>
+</html>

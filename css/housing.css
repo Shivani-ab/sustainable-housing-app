@@ -1,0 +1,134 @@
+body {
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  background-color: #f0f9f2;
+  color: #2e4d2c;
+}
+
+header {
+  background-color: #2e7d32;
+  color: #fff;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+nav {
+  margin-top: 1rem;
+}
+
+nav a {
+  color: #dcedc8;
+  margin: 0 0.5rem;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #ffffff;
+}
+
+main {
+  padding: 2rem 1.5rem;
+  max-width: 1000px;
+  margin: auto;
+}
+
+section {
+  margin-bottom: 3rem;
+}
+
+h2, h3 {
+  color: #1b5e20;
+}
+
+.intro p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.deep-dive details {
+  margin-bottom: 1rem;
+  background-color: #e8f5e9;
+  padding: 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.deep-dive summary {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #33691e;
+}
+
+.deep-dive p {
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}
+
+/* New Solutions Section */
+.solutions {
+  background-color: #dcedc8;
+  padding: 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 100, 0, 0.1);
+}
+
+.solutions h3 {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.solutions ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-top: 1rem;
+}
+
+.solutions li {
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+}
+
+/* Explore Bubbles */
+.explore .bubbles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.bubble {
+  background-color: #a5d6a7;
+  padding: 0.75rem 1.2rem;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #1b5e20;
+  font-weight: 600;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.bubble:hover {
+  transform: scale(1.05);
+  background-color: #81c784;
+}
+
+.coming-soon ul {
+  list-style-type: square;
+  padding-left: 1.5rem;
+}
+
+footer {
+  background-color: #2e7d32;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.95rem;
+}

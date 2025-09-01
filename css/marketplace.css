@@ -1,0 +1,135 @@
+/* Base Reset */
+* {
+  margin: 0; padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #e6f0e6;
+  color: #2f4f2f;
+  line-height: 1.6;
+  padding: 20px;
+}
+
+header, footer {
+  background: #3b7a3b;
+  color: #d9f0d9;
+  padding: 20px 30px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 70, 0, 0.3);
+  margin-bottom: 35px;
+}
+
+header h1, footer p,
+main h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-shadow: 1px 1px 3px #1a2a1a;
+  animation: bubblePop 0.9s ease forwards;
+}
+
+nav {
+  margin-top: 15px;
+}
+
+nav a {
+  color: #d9f0d9;
+  text-decoration: none;
+  margin: 0 14px;
+  font-weight: 600;
+  font-size: 1rem;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #adebad;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto 50px auto;
+  background: #f0fff0;
+  padding: 30px 30px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(50, 100, 50, 0.15);
+}
+
+main h2 {
+  color: #1b451b;
+  margin-bottom: 20px;
+}
+
+main p {
+  font-size: 1.15rem;
+  margin-bottom: 20px;
+  color: #2c522c;
+}
+
+main p em {
+  color: #587658;
+  font-style: italic;
+}
+
+/* Dropdown Styles */
+.dropdown {
+  margin: 30px auto 40px auto;
+  max-width: 600px;
+}
+
+.dropdown label {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #2e652e;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.dropdown select {
+  width: 100%;
+  padding: 12px 18px;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  border: 2px solid #3b7a3b;
+  background: #d4edda;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.dropdown select:hover, .dropdown select:focus {
+  background-color: #c3e6cb;
+  outline: none;
+}
+
+/* Topic Description */
+#category-details {
+  max-width: 700px;
+  margin: 0 auto 40px auto;
+  padding: 20px 25px;
+  background-color: #d9f0d9;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(30, 70, 30, 0.25);
+  font-size: 1.15rem;
+  color: #1a401a;
+  line-height: 1.5;
+  min-height: 120px;
+  transition: background-color 0.4s ease;
+}
+
+/* Animations */
+@keyframes bubblePop {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  nav a {
+    display: block;
+    margin: 10px 0;
+  }
+}

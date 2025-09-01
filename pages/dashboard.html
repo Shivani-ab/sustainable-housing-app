@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Living Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1 class="bubble-text">🌿 Smart Living Dashboard</h1>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="housing.html">Housing</a>
+      <a href="green.html">Green Spaces</a>
+      <a href="dashboard.html" class="active">Smart Living</a>
+      <a href="community.html">Community</a>
+      <a href="marketplace.html">Marketplace</a>
+      <a href="knowledge.html">Knowledge Center</a>
+      <a href="user-dashboard.html">User Dashboard</a>
+      <a href="admin-dashboard.html">Admin Dashboard</a>
+      <a href="file:///C:/Users/shivani/OneDrive/Desktop/sustainablehouseing/sustainable-housing-app/sustainable-housing-app/pages/login.html">login</a>
+
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Monitor and Improve Sustainable Living</h2>
+      <p>
+        The Smart Living Dashboard provides real-time data on your home’s environmental performance,
+        including <strong>energy consumption</strong>, <strong>water usage</strong>, and <strong>waste generation</strong>.
+        Stay in control with smart device integration and get personalized <strong>AI-powered tips</strong> to reduce your ecological footprint.
+      </p>
+      <p>
+        Our system is designed to help residents make more informed decisions that benefit both the environment and their utility bills.
+        Monitor daily trends, explore usage histories, and compare your usage to community averages to become an eco-smart champion!
+      </p>
+    </section>
+
+    <section>
+      <h3>📊 Real-time Usage Charts</h3>
+      <p>Visualize your weekly energy and water consumption. These insights help you track trends and make sustainable choices.</p>
+
+      <div class="chart-container">
+        <canvas id="energyChart"></canvas>
+      </div>
+      <div class="chart-container">
+        <canvas id="waterChart"></canvas>
+      </div>
+    </section>
+
+    <section>
+      <h3>🌱 Smart Device Control (Coming Soon)</h3>
+      <p>Integrate your smart thermostats, lighting systems, and appliances to automatically optimize your home’s performance based on AI suggestions.</p>
+      <p><em>Expect alerts, usage forecasts, and automation settings soon!</em></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Sustainable Housing Project. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const energyChart = new Chart(document.getElementById("energyChart"), {
+      type: 'line',
+      data: {
+        labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        datasets: [{
+          label: 'Energy (kWh)',
+          data: [14, 12, 13, 15, 10, 11, 13],
+          backgroundColor: 'rgba(82, 183, 136, 0.2)',
+          borderColor: '#52b788',
+          borderWidth: 2,
+          tension: 0.3,
+          fill: true,
+          pointRadius: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'top' },
+          title: { display: true, text: 'Weekly Energy Usage' }
+        }
+      }
+    });
+
+    const waterChart = new Chart(document.getElementById("waterChart"), {
+      type: 'bar',
+      data: {
+        labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        datasets: [{
+          label: 'Water (Liters)',
+          data: [120, 110, 100, 115, 105, 130, 125],
+          backgroundColor: '#74c69d',
+          borderColor: '#40916c',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          title: { display: true, text: 'Weekly Water Consumption' }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

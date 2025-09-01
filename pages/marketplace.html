@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marketplace for Sustainable Living</title>
+  <style>
+    /* Base Reset */
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #e6f0e6;
+      color: #2f4f2f;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    header, footer {
+      background: #3b7a3b;
+      color: #d9f0d9;
+      padding: 20px 30px;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 70, 0, 0.3);
+      margin-bottom: 35px;
+    }
+
+    header h1, footer p,
+    main h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-shadow: 1px 1px 3px #1a2a1a;
+      animation: bubblePop 0.9s ease forwards;
+    }
+
+    nav {
+      margin-top: 15px;
+    }
+
+    nav a {
+      color: #d9f0d9;
+      text-decoration: none;
+      margin: 0 14px;
+      font-weight: 600;
+      font-size: 1rem;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #adebad;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto 50px auto;
+      background: #f0fff0;
+      padding: 30px 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(50, 100, 50, 0.15);
+    }
+
+    main h2 {
+      color: #1b451b;
+      margin-bottom: 20px;
+    }
+
+    main p {
+      font-size: 1.15rem;
+      margin-bottom: 20px;
+      color: #2c522c;
+    }
+
+    main p em {
+      color: #587658;
+      font-style: italic;
+    }
+
+    /* Dropdown Styles */
+    .dropdown {
+      margin: 30px auto 40px auto;
+      max-width: 600px;
+    }
+    .dropdown label {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #2e652e;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .dropdown select {
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      border: 2px solid #3b7a3b;
+      background: #d4edda;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .dropdown select:hover, .dropdown select:focus {
+      background-color: #c3e6cb;
+      outline: none;
+    }
+
+    /* Topic Description */
+    #category-details {
+      max-width: 700px;
+      margin: 0 auto 40px auto;
+      padding: 20px 25px;
+      background-color: #d9f0d9;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(30, 70, 30, 0.25);
+      font-size: 1.15rem;
+      color: #1a401a;
+      line-height: 1.5;
+      min-height: 120px;
+      transition: background-color 0.4s ease;
+    }
+
+    /* Animations */
+    @keyframes bubblePop {
+      0% { transform: scale(0.8); opacity: 0; }
+      60% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      nav a {
+        display: block;
+        margin: 10px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Sustainable Marketplace</h1>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="housing.html">Housing</a>
+    <a href="green.html">Green Spaces</a>
+    <a href="dashboard.html">Smart Living</a>
+    <a href="community.html">Community</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="knowledge.html">Knowledge Center</a>
+    <a href="user-dashboard.html">User Dashboard</a>
+    <a href="admin-dashboard.html">Admin Dashboard</a>
+     <a href="file:///C:/Users/shivani/OneDrive/Desktop/sustainablehouseing/sustainable-housing-app/sustainable-housing-app/pages/login.html">login</a>
+
+  </nav>
+</header>
+
+<main>
+  <h2>Buy, Rent, or Share Eco-Friendly Products</h2>
+  <p>
+    Welcome to the Sustainable Marketplace — your trusted platform to exchange eco-friendly products that support a greener planet. Discover, buy, rent, or share items like solar panels, recycled furniture, energy-efficient appliances, and more.
+  </p>
+
+  <p>
+    Our mission is to promote circular economy practices, reduce waste, and empower local communities by providing access to sustainable goods that have been vetted for environmental impact and quality.
+  </p>
+
+  <p><em>Coming soon: peer-to-peer listings, local business directory, and special offers for eco-conscious buyers!</em></p>
+
+  <div class="dropdown">
+    <label for="product-category">Select Product Category:</label>
+    <select id="product-category" onchange="showCategoryDetails()">
+      <option value="">-- Choose a category --</option>
+      <option value="solar">Solar Energy Products</option>
+      <option value="furniture">Recycled Furniture</option>
+      <option value="appliances">Energy-Efficient Appliances</option>
+      <option value="garden">Sustainable Gardening Tools</option>
+      <option value="clothing">Eco-Friendly Clothing</option>
+    </select>
+  </div>
+
+  <section id="category-details">
+    Please select a product category above to learn more about it.
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2025 Sustainable Housing Project</p>
+</footer>
+
+<script>
+  const categoryInfo = {
+    solar: "Solar Energy Products include photovoltaic panels, solar water heaters, and solar-powered chargers. These products harness the sun's energy to reduce reliance on fossil fuels and lower electricity costs.",
+    furniture: "Recycled Furniture is crafted from reclaimed wood, repurposed materials, or sustainably sourced timber. These items reduce landfill waste and bring unique character to your living space.",
+    appliances: "Energy-Efficient Appliances such as refrigerators, washing machines, and air conditioners use less electricity, helping you save money and reduce your carbon footprint.",
+    garden: "Sustainable Gardening Tools include compost bins, rainwater collection systems, and organic fertilizers that support eco-friendly gardening practices and promote biodiversity.",
+    clothing: "Eco-Friendly Clothing is made from organic cotton, hemp, bamboo, or recycled fibers. These materials reduce environmental impact from textile production and encourage ethical fashion."
+  };
+
+  function showCategoryDetails() {
+    const select = document.getElementById('product-category');
+    const details = document.getElementById('category-details');
+    const selected = select.value;
+
+    if (categoryInfo[selected]) {
+      details.textContent = categoryInfo[selected];
+      details.style.backgroundColor = '#c3e6cb';  // subtle highlight
+      setTimeout(() => {
+        details.style.backgroundColor = '#d9f0d9';  // back to normal
+      }, 600);
+    } else {
+      details.textContent = 'Please select a product category above to learn more about it.';
+    }
+  }
+</script>
+
+</body>
+</html>

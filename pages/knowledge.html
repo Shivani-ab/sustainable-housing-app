@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Knowledge Center</title>
+  <style>
+    /* Reset and base */
+    * {
+      box-sizing: border-box;
+      margin: 0; padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: #e7f1e7;
+      color: #2f4f2f;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    header, footer {
+      background: #3b7a3b;
+      color: #d9f0d9;
+      padding: 15px 30px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      border-radius: 10px;
+      margin-bottom: 30px;
+    }
+    header h1, footer p {
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+      text-shadow: 1px 1px 3px #1a2a1a;
+    }
+    nav {
+      margin-top: 10px;
+    }
+    nav a {
+      color: #d9f0d9;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    nav a:hover {
+      color: #adebad;
+    }
+
+    /* Bubble Text Animation */
+    h2, h3 {
+      font-size: 2rem;
+      color: #1b451b;
+      margin-bottom: 10px;
+      text-align: center;
+      animation: bubblePop 0.8s ease forwards;
+    }
+    @keyframes bubblePop {
+      0% { transform: scale(0.8); opacity: 0; }
+      60% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto 50px auto;
+      background: #f0fff0;
+      padding: 30px 25px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(50, 100, 50, 0.15);
+    }
+    main p {
+      font-size: 1.15rem;
+      margin-bottom: 20px;
+      line-height: 1.5;
+      color: #2c522c;
+    }
+    main p em {
+      color: #587658;
+    }
+
+    /* Dropdown Styles */
+    .dropdown {
+      margin: 25px 0;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .dropdown label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+      color: #2e652e;
+    }
+    .dropdown select {
+      width: 100%;
+      padding: 10px 15px;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: 2px solid #3b7a3b;
+      background: #d4edda;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .dropdown select:hover, .dropdown select:focus {
+      background-color: #c3e6cb;
+      outline: none;
+    }
+
+    /* Video Section */
+    .video-section {
+      text-align: center;
+      margin-top: 40px;
+    }
+    .video-section h3 {
+      margin-bottom: 20px;
+    }
+    .video-section iframe {
+      width: 100%;
+      max-width: 480px;
+      height: 270px;
+      border-radius: 15px;
+      box-shadow: 0 6px 12px rgba(20, 90, 20, 0.3);
+      margin-bottom: 30px;
+      transition: transform 0.3s ease;
+    }
+    .video-section iframe:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(20, 90, 20, 0.5);
+    }
+
+    /* Chart Section */
+    .chart-container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: #d9f0d9;
+      padding: 25px 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(30, 80, 30, 0.25);
+      text-align: center;
+    }
+    .chart-container h3 {
+      margin-bottom: 25px;
+      font-weight: 700;
+      color: #1a401a;
+    }
+    canvas {
+      max-width: 100%;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: inset 0 0 12px rgba(100, 150, 100, 0.15);
+    }
+
+    /* Quiz Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-content {
+      background: #e7f3e7;
+      padding: 25px 30px;
+      border-radius: 15px;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 5px 15px rgba(30, 70, 30, 0.3);
+      text-align: center;
+      color: #225522;
+    }
+    .modal-content h3 {
+      margin-bottom: 20px;
+    }
+    .modal-content button {
+      margin-top: 20px;
+      background-color: #3b7a3b;
+      border: none;
+      color: white;
+      padding: 12px 25px;
+      font-size: 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .modal-content button:hover {
+      background-color: #2f5e2f;
+    }
+
+    /* Footer */
+    footer {
+      font-size: 1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      nav a {
+        display: block;
+        margin: 8px 0;
+      }
+      .video-section iframe {
+        max-width: 100%;
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Knowledge Center</h1>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="housing.html">Housing</a>
+    <a href="green.html">Green Spaces</a>
+    <a href="dashboard.html">Smart Living</a>
+    <a href="community.html">Community</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="knowledge.html">Knowledge Center</a>
+    <a href="user-dashboard.html">User Dashboard</a>
+    <a href="admin-dashboard.html">Admin Dashboard</a>
+    <a href="file:///C:/Users/shivani/OneDrive/Desktop/sustainablehouseing/sustainable-housing-app/sustainable-housing-app/pages/login.html">login</a>
+
+  </nav>
+</header>
+
+<main>
+  <h2>Empowering Sustainable Living Through Knowledge</h2>
+
+  <p>
+    The Knowledge Center is your hub for in-depth resources, interactive content, and community insights on sustainable housing, green technology, and eco-friendly living practices.
+    Dive deep into definitions, trends, and actionable tips to foster a greener, healthier planet.
+  </p>
+
+  <p>
+    Understanding sustainability means engaging with energy efficiency, renewable resources, water conservation, waste reduction, and innovative urban design. Our curated content aims to educate and inspire residents and planners alike.
+  </p>
+
+  <div class="dropdown">
+    <label for="topics">Explore Topics:</label>
+    <select id="topics" name="topics" onchange="showTopicDetails()">
+      <option value="">-- Select a topic --</option>
+      <option value="energy">Energy Efficiency</option>
+      <option value="water">Water Conservation</option>
+      <option value="waste">Waste Management</option>
+      <option value="urban">Urban Greening</option>
+      <option value="tech">Green Technology</option>
+    </select>
+  </div>
+
+  <section id="topic-details" style="margin-bottom: 30px; font-size: 1.1rem; color: #2a4d2a;"></section>
+
+  <section class="video-section">
+    <h3>📹 Explainer Videos</h3>
+    <iframe 
+      src="https://www.youtube.com/embed/Giek094C_l4" 
+      title="Sustainable Urban Living Explained" 
+      frameborder="0" 
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+      allowfullscreen></iframe>
+    <iframe 
+      src="https://www.youtube.com/embed/K6ppCC3lboU" 
+      title="Innovations in Eco-friendly Communities" 
+      frameborder="0" 
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+      allowfullscreen></iframe>
+  </section>
+
+  <section class="chart-container">
+    <h3>📈 Interactive Energy Usage Chart</h3>
+    <canvas id="energyChart"></canvas>
+  </section>
+
+  <section class="quiz-section" style="text-align:center; margin-top: 40px;">
+    <button id="openQuizBtn" style="
+      background: #3b7a3b; 
+      border: none; 
+      color: white; 
+      padding: 15px 30px; 
+      font-size: 1.1rem; 
+      border-radius: 15px; 
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(30,80,30,0.3);
+      transition: background-color 0.3s ease;
+    ">
+      🧩 Take the Sustainability Quiz
+    </button>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2025 Sustainable Housing Project</p>
+</footer>
+
+<!-- Quiz Modal -->
+<div id="quizModal" class="modal">
+  <div class="modal-content">
+    <h3>Quick Sustainability Quiz</h3>
+    <p>How often should you recycle to reduce waste?</p>
+    <form id="quizForm">
+      <label><input type="radio" name="recycle" value="daily" /> Daily</label><br />
+      <label><input type="radio" name="recycle" value="weekly" /> Weekly</label><br />
+      <label><input type="radio" name="recycle" value="monthly" /> Monthly</label><br />
+      <label><input type="radio" name="recycle" value="never" /> Never</label><br />
+      <button type="submit" style="
+        background: #3b7a3b; 
+        border: none; 
+        color: white; 
+        padding: 10px 25px; 
+        font-size: 1rem; 
+        border-radius: 10px; 
+        cursor: pointer;
+        margin-top: 15px;
+      ">Submit</button>
+    </form>
+    <button id="closeQuizBtn" style="
+      margin-top: 15px;
+      background: #9ccc9c;
+      border: none;
+      color: #2f4f2f;
+      padding: 10px 20px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    ">Close</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Dropdown topic details
+  const topicDetails = {
+    energy: "Energy Efficiency involves optimizing energy use to reduce waste and lower carbon emissions. It includes using LED lighting, energy-efficient appliances, and smart thermostats.",
+    water: "Water Conservation focuses on reducing water waste through rainwater harvesting, low-flow fixtures, and sustainable landscaping practices.",
+    waste: "Waste Management promotes recycling, composting, and reducing single-use plastics to minimize landfill impact.",
+    urban: "Urban Greening encourages planting trees, rooftop gardens, and green corridors to improve air quality and urban biodiversity.",
+    tech: "Green Technology incorporates renewable energy solutions, smart sensors, and sustainable materials for building and living."
+  };
+
+  function showTopicDetails() {
+    const select = document.getElementById('topics');
+    const details = document.getElementById('topic-details');
+    const val = select.value;
+    details.textContent = topicDetails[val] || '';
+  }
+
+  // Chart.js Energy Chart
+  const ctx = document.getElementById('energyChart').getContext('2d');
+  const energyChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+      datasets: [{
+        label: 'Energy Usage (kWh)',
+        data: [120, 110, 115, 105, 90, 85, 80],
+        borderColor: '#2f7a2f',
+        backgroundColor: 'rgba(47, 122, 47, 0.3)',
+        fill: true,
+        tension: 0.3,
+        pointRadius: 5,
+        pointHoverRadius: 7,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          labels: { color: '#1a401a', font: { size: 14 } }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            color: '#1a401a',
+            stepSize: 10
+          }
+        },
+        x: {
+          ticks: {
+            color: '#1a401a',
+          }
+        }
+      }
+    }
+  });
+
+  // Quiz Modal Logic
+  const quizModal = document.getElementById('quizModal');
+  const openQuizBtn = document.getElementById('openQuizBtn');
+  const closeQuizBtn = document.getElementById('closeQuizBtn');
+  const quizForm = document.getElementById('quizForm');
+
+  openQuizBtn.onclick = () => {
+    quizModal.classList.add('active');
+  };
+
+  closeQuizBtn.onclick = () => {
+    quizModal.classList.remove('active');
+  };
+
+  quizForm.onsubmit = function(e) {
+    e.preventDefault();
+    const answer = quizForm.recycle.value;
+    let msg = '';
+    if(answer === 'weekly') {
+      msg = 'Correct! Weekly recycling is a good habit to reduce waste.';
+    } else if(answer) {
+      msg = 'Thanks for participating! Recycling regularly helps the environment.';
+    } else {
+      msg = 'Please select an answer.';
+      alert(msg);
+      return;
+    }
+    alert(msg);
+    quizModal.classList.remove('active');
+    quizForm.reset();
+  };
+</script>
+
+</body>
+</html>
